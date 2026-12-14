@@ -1,0 +1,44 @@
+@ConwayApi.Api_HostAddress = http://localhost:5021
+
+### Upload a blinker board
+# @name uploadBoard
+POST {{ConwayApi.Api_HostAddress}}/api/boards
+Content-Type: application/json
+
+{
+  "liveCells": [
+    { "x": 0, "y": 1 },
+    { "x": 1, "y": 1 },
+    { "x": 2, "y": 1 }
+  ]
+}
+
+###
+@boardId = {{uploadBoard.response.body.$.id}}
+
+### Get the uploaded board
+GET {{ConwayApi.Api_HostAddress}}/api/boards/{{boardId}}
+Accept: application/json
+
+### Advance one generation (repeat this request to continue advancing)
+GET {{ConwayApi.Api_HostAddress}}/api/boards/{{boardId}}/next
+Accept: application/json
+
+### Advance the current state by four generations
+GET {{ConwayApi.Api_HostAddress}}/api/boards/{{boardId}}/generations/4
+Accept: application/json
+
+### Find the final stable or cyclic state
+GET {{ConwayApi.Api_HostAddress}}/api/boards/{{boardId}}/final
+Accept: application/json
+
+### A missing board returns 404
+GET {{ConwayApi.Api_HostAddress}}/api/boards/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### A generation count above the limit returns 400
+GET {{ConwayApi.Api_HostAddress}}/api/boards/{{boardId}}/generations/10001
+Accept: application/json
+
+### Delete the uploaded board
+DELETE {{ConwayApi.Api_HostAddress}}/api/boards/{{boardId}}

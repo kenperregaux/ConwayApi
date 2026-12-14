@@ -1,0 +1,5 @@
+App_Data/
+bin/
+[Dd]ebug/
+obj/
+TestResults/

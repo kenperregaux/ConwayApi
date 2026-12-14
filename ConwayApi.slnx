@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ConwayApi.Domain/ConwayApi.Domain.csproj" />
+  <Project Path="ConwayApi.Repositories/ConwayApi.Repositories.csproj" />
+  <Project Path="ConwayApi.Services.Tests/ConwayApi.Services.Tests.csproj" />
+  <Project Path="ConwayApi.Services/ConwayApi.Services.csproj" />
+  <Project Path="ConwayApi.Api/ConwayApi.Api.csproj" />
+</Solution>
